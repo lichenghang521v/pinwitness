@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import re
 from pathlib import Path
 import subprocess
 import sys
@@ -21,20 +20,6 @@ CASES = (
     ("geometry_only", "05 · 只修针位仍不通过", "rewire", ("FAIL", 0, 2), "坐标回到基准，但同一批声明远端没有修复。"),
     ("repaired", "06 · 全部修复后复算", "baseline", ("PASS", 0, 0), "用独立生成的修复快照恢复基准；仅为合成复算。"),
 )
-
-
-def clean_display(path):
-    html = path.read_text(encoding="utf-8")
-    def keep_action(match):
-        links = re.findall(r"<a\b[^>]*>.*?</a>", match.group(0), re.IGNORECASE | re.DOTALL)
-        return '<span class="replay-nav">'+'　'.join(links)+'</span>' if links else ""
-    html = re.sub(r"<small\b[^>]*>.*?</small>",keep_action,html,flags=re.IGNORECASE|re.DOTALL)
-    html = re.sub(r"<footer\b[^>]*>\s*</footer>","",html,flags=re.IGNORECASE)
-    monochrome = ("<style>html{filter:grayscale(1)} body{background:#f5f5f5;color:#111}"
-                  ".pill,.tabs a,th,.meta,.cards p,.replay-nav{font-size:16px!important}"
-                  ".HOLD{outline:1px dashed #555}.FAIL{font-weight:800}code{overflow-wrap:anywhere}</style>")
-    html = html.replace("</style>","</style>"+monochrome,1)
-    path.write_text(html,encoding="utf-8")
 
 
 def replay(out):
@@ -71,7 +56,6 @@ def replay(out):
             if actual != expected or check["status"] != "VERIFIED" or check["report_status"] != actual[0]:
                 raise RuntimeError(f"{case_id}: unexpected result {actual} or verification failed")
             cli("html", report_path, inputs / "old", current, "--output", out / (case_id + ".html"))
-            clean_display(out / (case_id + ".html"))
             manifest["cases"].append({"id": case_id, "expected": expected, "observed": actual,
                                      "verification": check, "report": report_path.name,
                                      "sha256": hashlib.sha256(report_path.read_bytes()).hexdigest()})

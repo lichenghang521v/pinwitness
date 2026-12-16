@@ -26,9 +26,11 @@ PCB 改版后，旧治具的针是否还对得上？针证离线比对选定的�
 
 此公开版本仅包含权属已核清的代码和原创合成测试。相关真实开发提交经范围过滤，保留作者署名、提交次序和日期；私人邮箱已隐去，未获再分发确认的原生工程和材料没有公开。
 
-## 黑白评审版 V2.7
+## 黑白评审版 V2.8
 - 直接打开「00-先打开-针证评审.html」，可以看六组合成案例的已验证结果；在 GitHub 点 Code → Download ZIP 下载并解压后，即可用浏览器打开。
 - 双击「00-双击复验.command」，在新临时目录重跑，不改旧报告，也不调用线上服务。
 - 闭环对应第 4、5、6 组：同时出现 3 针坐标超差、2 处声明远端变化；仅恢复坐标后仍有 2 处远端问题；两个变量都恢复后，合成记录通过。
 - 执行 `python3 replay_judge.py` 后，详细命令和验证结果会写入本机新生成目录的 `manifest.json`（该文件含本机路径，不随仓库发布），数字结果不证明物理治具或生产安全。
 - 对标：[嘉立创下单检查](https://github.com/easyeda/eext-jlc-order-dfm-checker)、[kicadiff](https://github.com/sksat/kicadiff)、[GerbDiff](https://www.gerbdiff.com/)、[Altium 测试点文档](https://www.altium.com/documentation/altium-designer/pcb/adding-testpoints)。仅借鉴交互与验证思路，无第三方实现或样板随本包分发。
+
+本工具使用 AI 辅助开发；本机运行不调用外部模型。孔位图仅示意：空圈为新板孔、实心点为容差内旧针、叉号为超差旧针。请以逐针记录和实际阈值为准；摘要用于对照，不是数字签名。

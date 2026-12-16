@@ -17,56 +17,56 @@ CATEGORIES = (
 )
 
 STYLE = """
-*{box-sizing:border-box}html{scroll-padding-top:12px}
-body{background:#f3f6f5;color:#173634;margin:0;font:15px/1.65 system-ui,'PingFang SC',sans-serif;overflow-wrap:anywhere}
+*{box-sizing:border-box}a:focus-visible,summary:focus-visible{outline:2px solid #111;outline-offset:3px}html{scroll-padding-top:12px}
+body{background:#f5f5f5;color:#2f2f2f;margin:0;font:16px/1.65 system-ui,'PingFang SC',sans-serif;overflow-wrap:anywhere}
 main,header div{max-width:1136px;margin:auto;padding:0 24px}main{padding-bottom:40px}
-header{background:#103436;color:white}header div,.between{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
-header div{padding-top:14px;padding-bottom:14px}header b{font-size:18px}small,.meta{color:#486563;font-size:13px}
-header small{color:#cee0dd}h1,h2,h3,p{margin:0}h1{line-height:1.3;font-size:clamp(24px,3vw,35px);margin:10px 0}
-h2{font-size:20px;line-height:1.45;margin-bottom:6px}h3{font-size:15px}article{padding:24px 0 14px}
-section{border:1px solid #d4e1dd;border-radius:12px;background:white;padding:20px;margin-top:15px}
+header{background:#2c2c2c;color:white}header div,.between{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+header div{padding-top:14px;padding-bottom:14px}header b{font-size:18px}small,.meta{color:#5f5f5f;font-size:16px}
+header small{color:#dcdcdc}h1,h2,h3,p{margin:0}h1{line-height:1.3;font-size:clamp(24px,3vw,35px);margin:10px 0}
+h2{font-size:20px;line-height:1.45;margin-bottom:6px}h3{font-size:18px}article{padding:24px 0 14px}
+section{border:1px solid #dedede;border-radius:12px;background:white;padding:20px;margin-top:15px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cards a{color:inherit;display:block;background:white;border:1px solid #cfdfda;border-radius:10px;padding:14px 16px}
-.cards a:hover{border-color:#126858;text-decoration:none}.cards b{font-size:16px}
-.cards p{margin-top:7px;font-size:14px}.cards small{display:block;margin-top:6px;color:#136050}
-.pill{display:inline-block;border-radius:5px;font-size:12px;font-weight:700;padding:3px 8px;white-space:nowrap}
-.FAIL{color:#a32a12;background:#ffebe2}.HOLD{color:#75480c;background:#fff1c8}.PASS{color:#00614a;background:#dff5eb}
-svg{display:block;max-height:410px;width:100%;background:#f6f8f6;border-radius:8px;margin:15px auto}
-.key,.tabs{display:flex;flex-wrap:wrap;gap:15px;margin:12px 0}.teal{color:#0a7064}.red{color:#bd3c1c}.blue{color:#2458a9}
-details{padding:8px 0}summary{cursor:pointer;color:#15594f}code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
-a{color:#00644f;text-decoration:none}a:hover{text-decoration:underline}footer{margin-top:17px}
+.cards a{color:inherit;display:block;background:white;border:1px solid #dbdbdb;border-radius:10px;padding:14px 16px}
+.cards a:hover{border-color:#555555;text-decoration:none}.cards b{font-size:16px}
+.cards p{margin-top:7px;font-size:16px}.cards small{display:block;margin-top:6px;color:#4e4e4e}
+.pill{display:inline-block;border-radius:5px;font-size:16px;font-weight:700;padding:3px 8px;white-space:nowrap}
+.FAIL{color:#424242;background:#efefef}.HOLD{border:1px dashed #333;color:#4d4d4d;background:#f1f1f1}.PASS{border:1px solid #333;color:#4b4b4b;background:#f0f0f0}
+svg{display:block;max-height:410px;width:100%;background:#f7f7f7;border-radius:8px;margin:15px auto}
+.key,.tabs{display:flex;flex-wrap:wrap;gap:15px;margin:12px 0}.teal{color:#595959}.red{color:#555555}.blue{color:#535353}
+details{padding:8px 0}summary{cursor:pointer;color:#4a4a4a}code{font:16px ui-monospace,monospace;overflow-wrap:anywhere}
+a{color:#4d4d4d;text-decoration:none}a:hover{text-decoration:underline}footer{margin-top:17px}
 aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .warn{display:block;margin-top:8px}.decision{font-size:16px}
 .focus{display:grid;grid-template-columns:minmax(66px,1fr) 63px 4fr 2fr auto;align-items:center;gap:10px;
-padding:9px 2px;border-bottom:1px solid #e4eae6;font-size:14px}.focus:last-child{border-bottom:0}
-.focus:hover{background:#f1f7f5;text-decoration:none}.focus b,.record strong{font:700 15px ui-monospace,monospace}
-.tabs{gap:8px}.tabs a{font-size:13px;padding:6px 12px;border-radius:6px;background:#edf4f1;color:#174844}
-.tabs a:hover{background:#d9ebe6}.tabs .all{background:#115852;color:white}
-.anchor{display:block;height:0}.anchor:target~.tabs .all{background:#edf4f1;color:#174844}
-#fail:target~.tabs .fail,#hold:target~.tabs .hold,#pass:target~.tabs .pass{background:#115852;color:white}
+padding:9px 2px;border-bottom:1px solid #e8e8e8;font-size:16px}.focus:last-child{border-bottom:0}
+.focus:hover{background:#f6f6f6;text-decoration:none}.focus b,.record strong{font:700 16px ui-monospace,monospace}
+.tabs{gap:8px}.tabs a{font-size:16px;padding:6px 12px;border-radius:6px;background:#f2f2f2;color:#3d3d3d}
+.tabs a:hover{background:#e7e7e7}.tabs .all{background:#484848;color:white}
+.anchor{display:block;height:0}.anchor:target~.tabs .all{background:#f2f2f2;color:#3d3d3d}
+#fail:target~.tabs .fail,#hold:target~.tabs .hold,#pass:target~.tabs .pass{background:#484848;color:white}
 #fail:target~table tr[data-status]:not([data-status=FAIL]),#hold:target~table tr[data-status]:not([data-status=HOLD]),
 #pass:target~table tr[data-status]:not([data-status=PASS]){display:none}
 .empty{display:none}#fail:target~.empty.fail,#hold:target~.empty.hold,#pass:target~.empty.pass{display:block;padding:8px 0}
-table{table-layout:fixed;border-collapse:collapse;width:100%;text-align:left;font-size:14px}
-th{color:#455c60;background:#edf2ef;font-size:13px}td,th{border-bottom:1px solid #e1e7e4;padding:0}
-tr:target,.source:target{background:#fff5d3}.record{padding:0}
+table{table-layout:fixed;border-collapse:collapse;width:100%;text-align:left;font-size:16px}
+th{color:#575757;background:#f1f1f1;font-size:16px}td,th{border-bottom:1px solid #e6e6e6;padding:0}
+tr:target,.source:target{background:#f5f5f5}.record{padding:0}
 .grid{display:grid;grid-template-columns:1fr 70px 1.1fr 1.2fr 2fr 2.2fr;gap:12px;padding:11px 8px;align-items:center}
 .record summary{list-style:none;color:inherit}.record summary::-webkit-details-marker{display:none}
-.record summary:hover,.record[open] summary{background:#edf6f2}.record summary>span:last-child{color:#00624e}
+.record summary:hover,.record[open] summary{background:#f4f4f4}.record summary>span:last-child{color:#4c4c4c}
 .record summary>span:last-child:before{content:"＋ "}.record[open] summary>span:last-child:before{content:"− "}
-.source{padding:13px 10px 17px}.source aside{margin:10px 0}.source aside div{background:#f4f8f6;border:1px solid #d9e7df;
-border-radius:6px;padding:12px 15px}.source code{color:#005d51}.source b{font-size:14px}
+.source{padding:13px 10px 17px}.source aside{margin:10px 0}.source aside div{background:#f7f7f7;border:1px solid #e3e3e3;
+border-radius:6px;padding:12px 15px}.source code{color:#484848}.source b{font-size:16px}
 @media(max-width:760px){
-main,header div{padding-left:13px;padding-right:13px}header small{font-size:11px}header b{font-size:15px}
+main,header div{padding-left:13px;padding-right:13px}header small{font-size:16px}header b{font-size:16px}
 article{padding-top:15px}section{padding:14px}.cards,aside{grid-template-columns:1fr;gap:7px}
 .cards a{padding:9px 12px}.cards p,.cards small{margin-top:3px}
 .focus{grid-template-columns:minmax(66px,1fr) 58px 1.9fr;gap:6px}.focus small{grid-column:1/3}.focus>span:last-child{text-align:right}
 thead{display:none}.grid{grid-template-columns:1fr 66px 1.4fr;gap:5px;padding:10px 2px}
 .grid span:nth-child(3):before{content:"偏差 "}.grid span:nth-child(4):before{content:"落点 "}
 .grid span:nth-child(5){grid-column:2/-1}.grid span:last-child{grid-column:1/-1}
-.tabs{gap:4px}.tabs a{padding:5px 7px;font-size:12px}.source{padding:8px 4px}.source aside div{padding:8px}
+.tabs{gap:4px}.tabs a{padding:5px 7px;font-size:16px}.source{padding:8px 4px}.source aside div{padding:8px}
 }
-@media print{body,header{background:white}header b,header small{color:#112a30}section{padding:6px}
+@media print{body,header{background:white}header b,header small{color:#252525}section{padding:6px}
 tr,article,.cards,aside,svg{break-inside:avoid}tr[data-status]{display:table-row!important}.empty,.tabs{display:none!important}}
 """
 
@@ -88,7 +88,7 @@ def plot(pins):
         return 494+(v[0] - min(xs)-dx/2)*scale, 190-(v[1]-min(ys)-dy/2)*scale
     lines = ['<svg viewBox="0 0 988 380" role="img" aria-label="新板孔位与定位后旧针床的几何叠图">',
              '<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">'
-             '<circle cx="1" cy="1" r=".85" fill="#cbdad6"/></pattern></defs>',
+             '<circle cx="1" cy="1" r=".85" fill="#d7d7d7"/></pattern></defs>',
              '<rect width="988" height="380" fill="url(#grid)"/>']
     marks, labels = [], []
     occupied = []
@@ -97,19 +97,19 @@ def plot(pins):
         a,b = project(p["new"]["xy_mm"])
         off = "POSITION" in p["issues"]
         if off:
-            lines.append(f'<path d="M{x:.3f} {y:.3f}L{a:.3f} {b:.3f}" stroke="#c44e2c" stroke-width="1.6" stroke-dasharray="5 3"/>')
-        color = "#bd3c1c" if off else "#0a7064"
+            lines.append(f'<path d="M{x:.3f} {y:.3f}L{a:.3f} {b:.3f}" stroke="#656565" stroke-width="1.6" stroke-dasharray="5 3"/>')
+        color = "#555555" if off else "#595959"
         tip = esc(f'{p["key"]} · {num(p["error_mm"])} mm')
         marks.append(f'<a href="#evidence-{i}"><title>{tip}</title>'
                      f'<path d="M{x:.3f} {y:.3f}L{a:.3f} {b:.3f}" stroke="transparent" stroke-width="12"/>'
                      f'<circle cx="{a:.3f}" cy="{b:.3f}" r="8" '
-                     f'fill="none" stroke="#2458a9" stroke-width="2"/>'
-                     f'<circle cx="{x:.3f}" cy="{y:.3f}" r="5" fill="{color}"/></a>')
+                     f'fill="none" stroke="#535353" stroke-width="2"/>'
+                     + (f'<path d="M{x-6:.3f} {y-6:.3f}L{x+6:.3f} {y+6:.3f}M{x-6:.3f} {y+6:.3f}L{x+6:.3f} {y-6:.3f}" stroke="{color}" stroke-width="3"/>' if off else f'<circle cx="{x:.3f}" cy="{y:.3f}" r="5" fill="{color}"/>') + '</a>')
         name = esc(p["key"])
         width = 8*len(name)+4
         if not any(abs(a-ox)<max(width,ow) and abs(b-oy)<24 for ox,oy,ow in occupied):
             occupied.append((a,b,width))
-            labels.append(f'<text x="{a:.3f}" y="{b-14:.3f}" text-anchor="middle" fill="#233e43" font-size="12">{name}</text>')
+            labels.append(f'<text x="{a:.3f}" y="{b-14:.3f}" text-anchor="middle" fill="#393939" font-size="16">{name}</text>')
     return "".join(lines+marks+labels+["</svg>"])
 
 
@@ -145,7 +145,7 @@ def row(i, pin, sources):
 <div class="source" id="evidence-{i}" tabindex="-1"><h3>{key} · {status}　差异：{issue}　待核：{pending}</h3>
 <p>旧针配准后 ({xy(pin['predicted_mm'])}) mm，距同号孔 {num(pin['error_mm'])} mm。容差内落点：{landing}。</p>
 <aside>{old}{new}</aside>
-<small>行号从 1 开始，远端括号指向对应 PAD_NET 声明。这里只展示已解析字段，不复制原工程。</small>
+
 <div class="between"><a href="#records">返回全部针位 ↑</a><a href="#overview">返回总览 ↑</a></div>
 </div></details></td></tr>"""
 
@@ -163,7 +163,7 @@ def categories(pins):
         tip = f"{name} · {why}" if why else f"抽查 {name} 的来源"
         cards.append(f'<a href="#evidence-{i}"><div class="between"><b>{label}</b>'
                      f'<span class="pill {state}">{state}</span></div>'
-                     f'<p>差异 {len(failed)} 针　含待核项 {len(held)} 针</p><small>{tip} ↘</small></a>')
+                     f'<p>差异 {len(failed)} 针　含待核项 {len(held)} 针</p><span>{tip} ↘</span></a>')
     return "".join(cards)
 
 
@@ -192,10 +192,10 @@ def priority(pins):
             why = reasons(pin)
         links.append(f'<a class="focus" href="#evidence-{i}"><b>{esc(pin["key"])}</b>'
                      f'<span><span class="pill {state}">{state}</span></span><span>{why}</span>'
-                     f'<small>映射 L{old["source"]["pad_net"]} → L{new["source"]["pad_net"]}</small>'
+                     f'<span>映射 L{old["source"]["pad_net"]} → L{new["source"]["pad_net"]}</span>'
                      f'<span>查看证据 ↘</span></a>')
-    return (f'<section><div class="between"><h2>优先复核</h2><small>列出 {len(links)} / {len(blocked)} 针'
-            f'　<a href="#records">看全部记录 ↓</a></small></div>{"".join(links)}</section>')
+    return (f'<section><div class="between"><h2>优先复核</h2><span>列出 {len(links)} / {len(blocked)} 针'
+            f'　<a href="#records">看全部记录 ↓</a></span></div>{"".join(links)}</section>')
 
 
 def headline(s):
@@ -259,18 +259,18 @@ def render(report, sha):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>针证 · {names}</title><style>{STYLE}</style>
-<header id="overview"><div><b>针证　PinWitness</b><small>PCB 只读复核　/　离线报告</small></div></header>
+<header id="overview"><div><b>针证　PinWitness</b></div></header>
 <main><article><div class="between"><div><span class="pill {status}">{status} · {TITLES[status]}</span>　{names}</div>
-<small><a href="#records">逐针结论 ↓</a>　<a href="#map">孔位叠图 ↓</a>　<a href="#proof">复算依据 ↓</a></small></div>
+<span><a href="#records">逐针结论 ↓</a>　<a href="#map">孔位叠图 ↓</a>　<a href="#proof">复算依据 ↓</a></span></div>
 <h1>{title}</h1>
 <p class="decision">所选 {s["total"]} 针：<b>{s["fail"]} 针差异</b>{overlap}，{s["hold"]} 针仅待核，{s["pass"]} 针一致。</p>
 <p>绝对坐标改变 {s["absolute_moves"]} 针，双基准配准后超差 {s["mismatches"]} 针。最大偏差 {num(peak)} mm，中心容差 {num(p["tol_mm"])} mm。</p>
-<small class="warn">选区 {esc(p["refs"])}　·　基准 {esc(p["anchors"])}　·　{esc(report["scope"])}</small></article>
+</article>
 <div class="cards">{categories(pins)}</div>
-<small class="warn">各类按针去重，同一针可跨类，差异与待核项也可重叠。逐针结论按 FAIL → HOLD → PASS 的优先顺序只计一次。</small>
+
 {priority(pins)}
 <section id="records"><h2>逐针复核</h2>
-<small>按最终结论筛选，点击任一行查看原工程行号。落点仅计容差内可解析的顶层非镜像圆孔，不含过孔、槽孔、板边等。</small>
+
 {filters(s)}
 <table aria-label="逐针记录"><thead><tr><th><div class="grid"><span>旧针</span><span>结论</span><span>配准偏差</span>
 <span>落点</span><span>声明网名 · 旧 → 新</span><span>原因与证据</span></div></th></tr></thead>
@@ -279,11 +279,10 @@ def render(report, sha):
 <p>旧板绕原点旋转 {num(t["rotation_deg"])}°，再平移 ({xy(t["translation_mm"])}) mm。
 双基准中点对齐，不缩放、不镜像。单个基准残差 {num(t["anchor_residual_mm"])} mm。</p>
 {plot(report["pins"])}<div class="key"><b class="blue">○ 新板同号孔</b><b class="teal">● 容差内旧针</b>
-<b class="red">● 超差旧针</b></div><small>等比叠图，点径为示意，不表示钻径或容差。蓝环标注新板针号，实心点代表旧针。点击点或虚线跳至对应记录；重叠时以逐针表为准。</small></section>
+<b class="red">× 超差旧针</b></div></section>
 <section><aside><div><h2>换基准能改善多少？</h2><p>{alternate}</p>
-<small>仅在已选针组内试算，两基准残差均须在容差内。数值仅评估几何，不代表该孔适合作机械定位。</small></div>
+</div>
 <div><h2>{lower_title}</h2>
 <p>若两孔间距变化超过 {num(2*p["tol_mm"])} mm，两针无法同时满足容差。组内每一对均冲突，各组不重用针号。</p></div></aside>
 {proof}</section>
-<section id="proof"><h2>复算依据</h2>{hashes}<small>导出时已从两份输入复算。此离线页面不会自动更新，工程有改动须重新运行 verify。摘要仅用于内容对照，非数字签名。规范化 JSON 的 SHA-256：</small>
-<br><code>{sha}</code></section><footer><small>{esc(report["schema"])}　·　人工智能辅助开发；运行中不调用外部模型。</small></footer></main></html>"""
+<section id="proof"><h2>复算依据</h2>{hashes}<p>报告 SHA-256</p><code>{sha}</code></section></main></html>"""

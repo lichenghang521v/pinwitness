@@ -4,7 +4,7 @@ from html import escape
 def esc(v):
     return escape(str(v if v is not None else '—'), quote=True)
 
-CSS = """body{margin:0;background:#eee;color:#111;font:16px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:26px}header,section{padding:clamp(14px,4vw,32px);border-radius:18px;margin:12px 0;background:white;border:1px solid #ccc}header{background:#171717;color:white}h1,h2,h3{margin:0 0 8px}p{margin:7px 0}nav{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}a{color:#111;text-decoration:underline}summary{cursor:pointer;padding:10px 0}details{border-top:1px solid #ddd;overflow-wrap:anywhere}.pair,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pair>div,.stats>div{padding:12px;background:#f4f4f4;border-radius:10px}.badge{border:1px solid #222;border-radius:7px;padding:3px 8px;font-size:1rem}.FAIL{background:#222;color:#fff}.HOLD{border-style:dashed}a:focus-visible,summary:focus-visible{outline:3px solid #111;outline-offset:3px}@media(max-width:560px){main{padding:12px}.pair{grid-template-columns:1fr}}"""
+CSS = """body{margin:0;background:#eee;color:#111;font:16px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:26px}header,section{padding:clamp(14px,4vw,32px);border-radius:18px;margin:12px 0;background:white;border:1px solid #ccc}header{background:#171717;color:white}h1,h2,h3{margin:0 0 8px}p{margin:7px 0}nav{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}a{color:#111;text-decoration:underline}summary{cursor:pointer;padding:10px 0}code{font-size:16px}details{border-top:1px solid #ddd;overflow-wrap:anywhere}.pair,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pair>div,.stats>div{padding:12px;background:#f4f4f4;border-radius:10px}.badge{border:1px solid #222;border-radius:7px;padding:3px 8px;font-size:1rem}.FAIL{background:#222;color:#fff}.HOLD{border-style:dashed}a:focus-visible,summary:focus-visible{outline:3px solid #111;outline-offset:3px}@media(max-width:560px){main{padding:12px}.pair{grid-template-columns:1fr}}"""
 
 def badge(status):
     mode=status if status in ('PASS','FAIL','HOLD') else ''
@@ -23,7 +23,7 @@ def render(cases):
     nav=[]; sections=[]
     for i,c in enumerate(cases,1):
         r=c['report']; title=esc(c.get('title') or f'案例 {i}')
-        nav.append(f'<a href="#case{i}">{i:02d} · {title}</a>')
+        nav.append(f'<a href="#case{i}">{title}</a>')
         s=r.get('summary') or {}; records=[]
         src=r.get('sources') or []
         a,b=([x.get('board') for x in src]+[None,None])[:2]
