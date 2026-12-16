@@ -66,6 +66,7 @@ thead{display:none}.grid{grid-template-columns:1fr 66px 1.4fr;gap:5px;padding:10
 .grid span:nth-child(5){grid-column:2/-1}.grid span:last-child{grid-column:1/-1}
 .tabs{gap:4px}.tabs a{padding:5px 7px;font-size:16px}.source{padding:8px 4px}.source aside div{padding:8px}
 }
+header{border-bottom:3px solid #527ff0}a{color:#244eb4}.tabs .all,#fail:target~.tabs .fail,#hold:target~.tabs .hold,#pass:target~.tabs .pass{background:#315bce;color:#fff}.pill.FAIL{background:#fcecee;color:#8c202c;border:1px solid #d98d95}.pill.PASS{background:#e8f5ed;color:#20623a;border:1px solid #79ae8b}.pill.HOLD{background:#fff6e7;color:#794b11;border:1px dashed #b18448}tr:target,.source:target{background:#eef3ff}.blue{color:#315bce}.teal{color:#20623a}.red{color:#8c202c}a:focus-visible,summary:focus-visible{outline-color:#315bce}
 @media print{body,header{background:white}header b,header small{color:#252525}section{padding:6px}
 tr,article,.cards,aside,svg{break-inside:avoid}tr[data-status]{display:table-row!important}.empty,.tabs{display:none!important}}
 """
@@ -98,12 +99,12 @@ def plot(pins):
         off = "POSITION" in p["issues"]
         if off:
             lines.append(f'<path d="M{x:.3f} {y:.3f}L{a:.3f} {b:.3f}" stroke="#656565" stroke-width="1.6" stroke-dasharray="5 3"/>')
-        color = "#555555" if off else "#595959"
+        color = "#ad3444" if off else "#2c774d"
         tip = esc(f'{p["key"]} · {num(p["error_mm"])} mm')
         marks.append(f'<a href="#evidence-{i}"><title>{tip}</title>'
                      f'<path d="M{x:.3f} {y:.3f}L{a:.3f} {b:.3f}" stroke="transparent" stroke-width="12"/>'
                      f'<circle cx="{a:.3f}" cy="{b:.3f}" r="8" '
-                     f'fill="none" stroke="#535353" stroke-width="2"/>'
+                     f'fill="none" stroke="#315bce" stroke-width="2"/>'
                      + (f'<path d="M{x-6:.3f} {y-6:.3f}L{x+6:.3f} {y+6:.3f}M{x-6:.3f} {y+6:.3f}L{x+6:.3f} {y-6:.3f}" stroke="{color}" stroke-width="3"/>' if off else f'<circle cx="{x:.3f}" cy="{y:.3f}" r="5" fill="{color}"/>') + '</a>')
         name = esc(p["key"])
         width = 8*len(name)+4
